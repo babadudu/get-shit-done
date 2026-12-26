@@ -21,6 +21,7 @@ import { readFile, writeFile, mkdir, rename, unlink } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { CONFIG_DEFAULTS } from '../config.js';
 import { GSDError, ErrorClassification } from '../errors.js';
 import { VALID_PROFILES, getAgentToModelMapForProfile } from './config-query.js';
 import { planningPaths } from './helpers.js';
@@ -390,7 +391,7 @@ export const configNewProject: QueryHandler = async (args, projectDir, _workstre
   // Build default config
   const defaults: Record<string, unknown> = {
     model_profile: 'balanced',
-    commit_docs: false,
+    commit_docs: CONFIG_DEFAULTS.commit_docs,
     parallelization: 1,
     search_gitignored: false,
     brave_search: hasBraveSearch,

@@ -429,7 +429,8 @@ export const stateBeginPhase: QueryHandler = async (args, projectDir, workstream
       : null;
 
   if (!phaseNumber) {
-    throw new GSDError('phase number required', ErrorClassification.Validation);
+    const message = args.includes('--phase') ? 'missing value for --phase' : 'phase number required';
+    throw new GSDError(message, ErrorClassification.Validation);
   }
 
   const today = new Date().toISOString().split('T')[0];

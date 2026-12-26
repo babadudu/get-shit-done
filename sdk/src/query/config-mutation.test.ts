@@ -314,13 +314,13 @@ describe('configNewProject', () => {
 
   it('merges user choices', async () => {
     const { configNewProject } = await import('./config-mutation.js');
-    const choices = JSON.stringify({ model_profile: 'quality', commit_docs: true });
+    const choices = JSON.stringify({ model_profile: 'quality', commit_docs: false });
     const result = await configNewProject([choices], tmpDir);
     expect((result.data as { created: boolean }).created).toBe(true);
 
     const raw = JSON.parse(await readFile(join(tmpDir, '.planning', 'config.json'), 'utf-8'));
     expect(raw.model_profile).toBe('quality');
-    expect(raw.commit_docs).toBe(true);
+    expect(raw.commit_docs).toBe(false);
   });
 
   it('does not overwrite existing config', async () => {
